@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة الطالب الجامعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* =========================
+   🌍 التصميم العام
+========================= */
+body {
+  margin: 0;
+  font-family: "Cairo", sans-serif;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: #e5e7eb;
+}
+
+/* =========================
+   🏷️ الهيدر
+========================= */
+header {
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+header span {
+  color: #fde047;
+}
+
+header p {
+  margin-top: 6px;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* =========================
+   🧭 القائمة
+========================= */
+nav {
+  background: #020617;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.7);
+}
+
+nav button {
+  background: linear-gradient(135deg, #1e293b, #020617);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+nav button:hover {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  box-shadow: 0 6px 14px rgba(37,99,235,0.7);
+}
+
+/* =========================
+   📦 الحاوية
+========================= */
+.container {
+  max-width: 1200px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+/* =========================
+   🧭 البطاقات
+========================= */
+.card {
+  background: linear-gradient(145deg, #020617, #111827);
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #93c5fd;
+  border-bottom: 2px solid #1e3a8a;
+  padding-bottom: 8px;
+}
+
+.card h3 {
+  margin-top: 15px;
+  color: #fde047;
+}
+
+/* =========================
+   📋 النماذج
+========================= */
+label {
+  display: block;
+  margin: 10px 0 6px;
+  font-weight: bold;
+}
+
+select, input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #020617;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #1e293b;
+  font-size: 1rem;
+}
+
+input[type="number"] {
+  direction: ltr;
+  text-align: center;
+}
+
+/* =========================
+   🔘 الأزرار
+========================= */
+button.main {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.2s;
+  box-shadow: 0 6px 16px rgba(37,99,235,0.6);
+}
+
+button.main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(37,99,235,0.8);
+}
+
+/* =========================
+   📊 النتائج
+========================= */
+.result-box {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  border: 1px solid #1e293b;
+  font-size: 1.1rem;
+}
+
+.success { color: #22c55e; font-weight: bold; }
+.fail { color: #ef4444; font-weight: bold; }
+
+/* =========================
+   🧩 الشبكة
+========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+/* =========================
+   📌 روابط الخدمات
+========================= */
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.links-grid a {
+  background: linear-gradient(135deg, #020617, #111827);
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 12px;
+  color: #93c5fd;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+  text-align: center;
+}
+
+.links-grid a:hover {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(37,99,235,0.7);
+}
+
+/* =========================
+   📜 الفوتر
+========================= */
+.footer {
+  text-align: center;
+  padding: 15px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 <span>بوابة الطالب الجامعي</span></h1>
+  <p>منصة ذكية لخدمة طلبة المدرسة العليا للأساتذة – الطور الابتدائي 🇩🇿</p>
+</header>
+
+<nav>
+  <button onclick="showSection('calc')">📊 حساب المعدلات</button>
+  <button onclick="showSection('study')">📚 طريقة مراجعة ودراسة المواد</button>
+  <button onclick="showSection('services')">🧭 الخدمات</button>
+  <button onclick="showSection('teacher')">👩‍🏫 مهنة المعلم</button>
+</nav>
+
+<div class="container">
+
+  <!-- =========================
+       📊 حساب المعدلات
+  ========================== -->
+  <section id="calc" class="card">
+    <h2>📊 حساب المعدلات – المدرسة العليا للأساتذة (ابتدائي)</h2>
+
+    <label>السداسي</label>
+    <select id="semester" onchange="loadModules()">
+      <option value="">-- اختر السداسي --</option>
+      <option value="1">السداسي الأول</option>
+      <option value="2">السداسي الثاني</option>
+    </select>
+
+    <div id="modulesArea" class="grid"></div>
+
+    <button class="main" onclick="calculate()">احسب المعدل</button>
+    <div id="result" class="result-box"></div>
+  </section>
+
+  <!-- =========================
+       📚 طريقة مراجعة ودراسة المواد
+  ========================== -->
+  <section id="study" class="card" style="display:none">
+    <h2>📚 طريقة مراجعة ودراسة المواد</h2>
+    <div id="studyArea" class="grid"></div>
+  </section>
+
+  <!-- =========================
+       🧭 الخدمات
+  ========================== -->
+  <section id="services" class="card" style="display:none">
+    <h2>🧭 خدمات الطالب</h2>
+    <h3>🏛️ مواقع وزارة التعليم العالي والبحث العلمي</h3>
+    <div class="links-grid">
+      <a href="https://www.mesrs.dz" target="_blank">الموقع الرسمي للوزارة</a>
+      <a href="https://progres.mesrs.dz/webetu" target="_blank">منصة PROGRES للطلبة</a>
+      <a href="https://www.orientation-mesrs.dz" target="_blank">بوابة التوجيه الجامعي</a>
+      <a href="https://www.onou.dz" target="_blank">الديوان الوطني للخدمات الجامعية</a>
+    </div>
+
+    <h3>🎓 مدارس عليا للأساتذة</h3>
+    <div class="links-grid">
+      <a href="https://www.ens-alger.dz" target="_blank">ENS الجزائر</a>
+      <a href="https://www.ens-constantine.dz" target="_blank">ENS قسنطينة</a>
+      <a href="https://www.ens-ouargla.dz" target="_blank">ENS ورقلة</a>
+      <a href="https://www.ens-bechar.dz" target="_blank">ENS بشار</a>
+    </div>
+  </section>
+
+  <!-- =========================
+       👩‍🏫 مهنة المعلم
+  ========================== -->
+  <section id="teacher" class="card" style="display:none">
+    <h2>👩‍🏫 دور المعلم في مهنته الشريفة</h2>
+    <p>
+      المعلم هو حجر الأساس في بناء الأجيال، وصانع القيم، ومهندس العقول.
+      فهو لا يعلّم فقط القراءة والكتابة، بل يغرس الأخلاق، وينمّي الثقة،
+      ويصنع الأمل في نفوس الطلاب.
+    </p>
+
+    <h3>🌟 صفات المعلم الناجح</h3>
+    <ul>
+      <li>الصبر والحكمة في التعامل مع التلاميذ.</li>
+      <li>العدل والمساواة بين الجميع.</li>
+      <li>القدوة الحسنة في السلوك والكلام.</li>
+      <li>التجديد في طرق التعليم وعدم الجمود.</li>
+    </ul>
+
+    <h3>🧒 نصائح للتعامل مع التلاميذ</h3>
+    <ul>
+      <li>التحدث بلطف وتشجيع دائم.</li>
+      <li>استخدام اللعب والقصص في التعليم.</li>
+      <li>تفهم الفروق الفردية بين الأطفال.</li>
+      <li>تعزيز الثقة بالنفس وعدم السخرية.</li>
+      <li>الاهتمام بالجوانب النفسية قبل العلمية.</li>
+    </ul>
+
+    <p>🌺 تذكر دائمًا: كل كلمة طيبة تقولها لطفل قد تغيّر مستقبله كله.</p>
+  </section>
+
+</div>
+
+<div class="footer">
+  © 2026 - بوابة الطالب الجامعي | المدرسة العليا للأساتذة – الطور الابتدائي 🇩🇿
+</div>
+
+<script>
+// =========================
+// قاعدة البيانات للمواد
+// =========================
+const SYSTEM = { exam: 0.6, td: 0.4 };
+
+const DATA = {
+  1: [
+    { name: "النحو 1", coef: 2 },
+    { name: "الصرف 1", coef: 2 },
+    { name: "الأدب القديم والحديث 1", coef: 2 },
+    { name: "البلاغة العربية 1", coef: 1 },
+    { name: "الإملاء", coef: 1 },
+    { name: "فنيات الكتابة والتعبير", coef: 1 },
+    { name: "الرياضيات 1", coef: 2 },
+    { name: "الفيزياء 1", coef: 2 },
+    { name: "الكيمياء 1", coef: 2 },
+    { name: "التربية الإسلامية", coef: 2 },
+    { name: "تكنولوجيا الإعلام والاتصال", coef: 1 },
+    { name: "الإنجليزية 1", coef: 1 }
+  ],
+  2: [
+    { name: "النحو 2", coef: 3 },
+    { name: "الصرف 2", coef: 3 },
+    { name: "الأدب القديم والحديث 2", coef: 3 },
+    { name: "البلاغة العربية 2", coef: 2 },
+    { name: "الخط العربي", coef: 2 },
+    { name: "فنيات الكتابة والتعبير", coef: 2 },
+    { name: "الرياضيات 2", coef: 3 },
+    { name: "الفيزياء 2", coef: 2 },
+    { name: "الكيمياء 2", coef: 2 },
+    { name: "التربية الإسلامية", coef: 3 },
+    { name: "تكنولوجيا الإعلام والاتصال", coef: 1 },
+    { name: "الإنجليزية 2", coef: 1 }
+  ]
+};
+
+// =========================
+// طريقة مراجعة ودراسة المواد
+// =========================
+const STUDY_TIPS = {
+  "النحو 1": "راجع قواعد النحو الأساسية مع حل التمارين من الكتاب والمراجع الجامعية.",
+  "الصرف 1": "ركز على الجذور والصيغ المختلفة وحل تمارين الصرف.",
+  "الأدب القديم والحديث 1": "اقرأ مختارات من النصوص وقم بكتابة ملخصات لكل نص.",
+  "البلاغة العربية 1": "راجع استعارات، جناس، طباق وسبل التعبير البلاغي.",
+  "الإملاء": "تمرن على كتابة النصوص الصحيحة مع التدقيق في علامات الترقيم.",
+  "فنيات الكتابة والتعبير": "تمرن على كتابة موضوعات قصيرة مع مراعاة قواعد النحو والإملاء.",
+  "الرياضيات 1": "حل المسائل اليومية وفهم القوانين والنظريات.",
+  "الفيزياء 1": "مراجعة التجارب وحل مسائل التطبيقية.",
+  "الكيمياء 1": "فهم المفاهيم الأساسية وحل تمارين الفصل.",
+  "التربية الإسلامية": "مراجعة النصوص الدينية والفهم العملي للأحكام.",
+  "تكنولوجيا الإعلام والاتصال": "ممارسة الأدوات الرقمية ومراجعة المحاضرات.",
+  "الإنجليزية 1": "مراجعة القواعد الأساسية والمفردات والتمارين."
+};
+
+// =========================
+// التنقل بين الأقسام
+// =========================
+function showSection(id) {
+  document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+  document.getElementById(id).style.display = "block";
+
+  if(id === "study") loadStudy();
+}
+
+// =========================
+// تحميل المواد للحساب
+// =========================
+function loadModules() {
+  const sem = document.getElementById("semester").value;
+  const area = document.getElementById("modulesArea");
+  area.innerHTML = "";
+  if (!sem) return;
+
+  DATA[sem].forEach((m, i) => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.style.margin = "0";
+    div.innerHTML = `
+      <h3>${m.name} (المعامل ${m.coef})</h3>
+      <label>نقطة الامتحان</label>
+      <input type="number" min="0" max="20" step="0.01" id="exam_${i}">
+      <label>نقطة الأعمال الموجهة / التطبيقية</label>
+      <input type="number" min="0" max="20" step="0.01" id="td_${i}">
+    `;
+    area.appendChild(div);
+  });
+}
+
+// =========================
+// حساب المعدل
+// =========================
+function calculate() {
+  const sem = document.getElementById("semester").value;
+  const resultBox = document.getElementById("result");
+  if (!sem) {
+    resultBox.innerHTML = "⚠️ يرجى اختيار السداسي أولاً.";
+    return;
+  }
+  const modules = DATA[sem];
+  let total = 0;
+  let coefSum = 0;
+  modules.forEach((m, i) => {
+    const exam = parseFloat(document.getElementById(`exam_${i}`).value) || 0;
+    const td = parseFloat(document.getElementById(`td_${i}`).value) || 0;
+    const moduleAvg = exam * SYSTEM.exam + td * SYSTEM.td;
+    total += moduleAvg * m.coef;
+    coefSum += m.coef;
+  });
+  const finalAvg = (total / coefSum).toFixed(2);
+  resultBox.innerHTML = `
+    📊 <strong>معدل السداسي:</strong>
+    <span class="${finalAvg >= 10 ? "success" : "fail"}">${finalAvg} / 20</span>
+    <br>
+    ${finalAvg >= 10 ? "🎉 ألف مبروك!" : "🍀 حظ أوفر!"}
+  `;
+}
+
+// =========================
+// تحميل طريقة المراجعة والدراسة
+// =========================
+function loadStudy() {
+  const area = document.getElementById("studyArea");
+  area.innerHTML = "";
+  Object.keys(STUDY_TIPS).forEach(subj => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<h3>${subj}</h3><p>${STUDY_TIPS[subj]}</p>`;
+    area.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
